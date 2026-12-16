@@ -1,0 +1,29 @@
+{
+  "label_order": [
+    "O",
+    "B-Chemical",
+    "I-Chemical",
+    "B-Disease",
+    "I-Disease"
+  ],
+  "max_length": 256,
+  "max_chars": 12000,
+  "low_confidence": 0.7,
+  "selected": {
+    "bert": {
+      "seed": 2026,
+      "lr": 2e-05,
+      "validation_f1": 0.8468550133454198
+    },
+    "biobert": {
+      "seed": 42,
+      "lr": 2e-05,
+      "validation_f1": 0.8801563625141446
+    },
+    "pubmedbert": {
+      "seed": 2026,
+      "lr": 2e-05,
+      "validation_f1": 0.8955024415317399
+    }
+  }
+}
