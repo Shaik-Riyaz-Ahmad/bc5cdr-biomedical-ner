@@ -8,8 +8,35 @@ University of Roehampton — Deep Learning Applications. Based on Milestone 1: B
 4. Keep `RUN_FINAL_TEST=False` for Milestone 2; enable only after the final comparison is frozen. Download the notebook with actual cell outputs retained; share the Colab link as Anyone with the link → Viewer. Submit the `.ipynb` and link in Moodle.
 5. Download `deployment.zip` from the project output folder once the export cell completes. It contains trained models and CPU parity reference (not included in this source package). Extract the ZIP into this project directory so `models/bert/config.json`, `models/biobert/config.json`, `models/pubmedbert/config.json`, `parity_reference.json`, and `export_config.json` are present. Expect roughly 1.3 GB of weights total. 
 
+## Download the trained models (required)
+The trained model weights (about 1.2 GB) are too large for GitHub. They are stored in Google Drive:
+
+**https://drive.google.com/drive/folders/1X4M1bDAaGg5hvRtz3k2wbjpDGOqH-FHk?usp=sharing**
+
+1. Open the link and download the folder. Google Drive gives you one or more `.zip` files. Extract all of them.
+2. Put the three model folders inside a `models/` folder in this project, so the layout is exactly:
+```
+biomedical_ner/
+├── app.py
+├── models/
+│   ├── bert/          config.json, model.safetensors, tokenizer.json, tokenizer_config.json, special_tokens_map.json, vocab.txt
+│   ├── biobert/       (same six files)
+│   └── pubmedbert/    (same six files)
+└── ...
+```
+3. Check that `models/bert/config.json`, `models/biobert/config.json` and `models/pubmedbert/config.json` exist. If the files ended up one level deeper (for example `models/models/bert/`), move them up.
+
+Optional command-line download (instead of steps 1–2):
+```bash
+pip install gdown
+gdown --folder "https://drive.google.com/drive/folders/1X4M1bDAaGg5hvRtz3k2wbjpDGOqH-FHk" -O models
+```
+Then check the layout as in step 3.
+
+The app only lists models whose `config.json` it finds. To keep the models somewhere else, set the `MODEL_ROOT` environment variable to that folder. `parity_reference.json` and `export_config.json` are already included in this repository.
+
 ## Milestone 3: run the local CPU Flask app
-Use Python 3.11. From this directory, with internet available for one-time package installation:
+First download the trained models (section above). Use Python 3.11. From this directory, with internet available for one-time package installation:
 
 Windows PowerShell:
 ```powershell
